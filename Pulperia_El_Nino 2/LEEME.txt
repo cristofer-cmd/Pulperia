@@ -1,0 +1,56 @@
+PULPERÍA EL NIÑO · versión 2.1.0 (piloto)
+========================================
+Sistema local; Python 3.9 o posterior. Sin paquetes de terceros, sin nube,
+sin cobros ni módulo de actualizaciones visible. No incluye ejecutables .command.
+
+MAC: descomprime el ZIP. Abre Terminal. Escribe cd seguido de un espacio,
+arrastra la carpeta Pulperia_El_Nino a Terminal y pulsa Enter.
+Ejecuta: python3 instalar.py
+Confirma que el servidor está detenido. Se instala en ~/Pulperia_El_Nino.
+Después: cd ~/Pulperia_El_Nino
+python3 servidor.py
+Abre http://127.0.0.1:8765 si no se abre automáticamente. Crea el administrador
+con contraseña propia (mínimo 8 caracteres); no hay claves predeterminadas.
+Agrega vendedores en Usuarios. Abre caja antes de registrar ventas.
+
+RED: detén el servidor con Ctrl+C y ejecuta python3 servidor.py --lan.
+Desde la Mac abre la dirección local anterior. Desde otras computadoras de la
+misma red privada, usa http://IP-DE-LA-MAC:8765. Consulta la IP en configuración
+Wi-Fi de macOS. No uses redes públicas ni abras puertos del router a Internet.
+HTTP en LAN no cifra las credenciales. Para uso comercial real configura HTTPS
+con --cert y --key y certificados confiables en los clientes. El servidor debe
+permanecer encendido, sin reposo. No hay ventas offline si el servidor cae.
+En Windows usa py -3 en vez de python3 y las rutas de tu sistema.
+
+ACTUALIZACIONES: descarga la nueva versión completa, descomprímela en otra
+carpeta, detén el servidor y ejecuta python3 instalar.py desde la descarga.
+El mismo instalador detecta la ruta ~/Pulperia_El_Nino, respalda código y SQLite,
+y conserva datos/ y personalizacion/personal.css. No sobrescribe ese CSS.
+Cambios hechos directamente en interfaz/ o servidor.py sí se reemplazan.
+Conservar una copia externa antes de actualizar. Migración de v1: el instalador
+busca inventario_local/datos/inventario.sqlite3 en Documentos, en el inicio o
+junto a la descarga; también admite --anterior /ruta/inventario_local.
+El servidor migra productos y categorías; no convierte movimientos históricos.
+
+RESPALDOS: descarga copias desde el panel o copia respaldos SQLite a una USB.
+Para restaurar, detén el servidor y ejecuta:
+python3 herramientas/restaurar.py /ruta/respaldo.sqlite3
+Para mover de servidor, detén la aplicación, crea un respaldo consistente y
+traslada la carpeta instalada completa; reinstala Python y cambia la IP de cajas.
+
+COMPROBANTES: internos, no son facturas fiscales autorizadas. Usa Imprimir /
+guardar PDF y configura el tamaño de papel de tu impresora en el navegador.
+Prueba las impresoras reales. Las cifras de resultado son ventas netas menos
+costo de mercancía y gastos registrados; no son contabilidad fiscal completa.
+
+LIMITACIONES: versión piloto; sin sincronización offline, fotos de productos,
+recuperación autónoma de contraseña, lector de balanza, firma digital de paquetes
+ni contabilidad fiscal. No hay garantía de seguridad para redes no confiables.
+Los reportes CSV, movimientos, cierres y demás funciones necesitan validarse con
+el flujo real de negocio antes de usar datos reales.
+
+NOVEDADES 2.1.0: menú lateral jerárquico con grupos desplegables Ventas,
+Inventario, Administración, Reportes y Sistema. Inicio queda independiente.
+La sección activa se abre automáticamente al navegar; los demás grupos pueden
+abrirse o cerrarse. Botones y formularios más compactos; barra superior fija.
+No se modifica la estructura de datos ni se añaden módulos comerciales.
