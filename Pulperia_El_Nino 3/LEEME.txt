@@ -1,0 +1,148 @@
+PULPERÍA EL NIÑO · versión 2.3.0 (piloto)
+========================================
+Sistema local; Python 3.9 o posterior. Sin paquetes de terceros, sin nube,
+sin cobros ni módulo de actualizaciones visible. No incluye ejecutables .command.
+
+MAC: descomprime el ZIP. Abre Terminal. Escribe cd seguido de un espacio,
+arrastra la carpeta Pulperia_El_Nino a Terminal y pulsa Enter.
+Ejecuta: python3 instalar.py
+Confirma que el servidor está detenido. Se instala en ~/Pulperia_El_Nino.
+Después: cd ~/Pulperia_El_Nino
+python3 servidor.py
+Abre http://127.0.0.1:8765 si no se abre automáticamente. Crea el administrador
+con contraseña propia (mínimo 8 caracteres); no hay claves predeterminadas.
+Agrega vendedores en Usuarios. Abre caja antes de registrar ventas.
+
+RED HTTPS: detén el servidor con Ctrl+C y ejecuta:
+python3 servidor.py --lan
+Necesita el comando openssl (disponible normalmente en macOS). Genera una CA
+privada propia y un certificado TLS con la IP real. Imprime en Terminal las
+URLs https://IP:8765 y la ruta del perfil público. Si la IP cambia, reinicia el
+servidor y utiliza la nueva URL. La CA se conserva y el certificado se renueva
+al reiniciar si cambia la IP o se acerca el vencimiento. Si no detecta la IP,
+usa --lan --ip DIRECCION_REAL. No expongas el puerto a Internet.
+
+IPHONE: en Finder abre ~/Pulperia_El_Nino/datos/certificado_publico (Cmd+Shift+G).
+Envíate mediante AirDrop únicamente Pulperia_El_Nino.mobileconfig (perfil local,
+no firmado; revisa su procedencia). En iPhone: Configuración > Perfil descargado
+(o General > VPN y gestión de dispositivos), instala el perfil. Luego General >
+Información > Configuración de confianza de certificados: habilita confianza
+completa para la CA de Pulpería El Niño. Abre Safari normal y escribe la URL
+HTTPS que muestra Terminal. No ignores advertencias de certificado; verifica
+la procedencia del perfil. Solo instala este perfil en dispositivos autorizados.
+Esta CA privada otorga confianza a certificados que firme: protege sus claves.
+Si ya no usas el sistema, elimina el perfil del dispositivo.
+
+MAC: para usar HTTPS también en el servidor, importa el archivo público
+Pulperia_El_Nino_CA.cer en Acceso a Llaveros y habilita confianza SSL únicamente
+para esa CA local, si reconoces su procedencia. No es necesario para el modo
+solo local (python3 servidor.py, HTTP en 127.0.0.1). No se instala confianza
+automáticamente. Se conservan datos/seguridad_https y datos/certificado_publico
+en las actualizaciones. NO publiques datos/seguridad_https ni claves privadas.
+Respalda la CA y sus claves en un medio externo protegido, no en GitHub.
+Para certificados propios usa --lan --cert RUTA --key RUTA.
+El servidor debe permanecer encendido, sin reposo. No hay ventas offline.
+WINDOWS 10/11: instala Python 3 (preferiblemente 3.11 o posterior) desde
+https://www.python.org/downloads/windows/ . Descomprime el ZIP. Abre PowerShell
+EN la carpeta extraída Pulperia_El_Nino (en el Explorador, escribe powershell
+ en la barra de direcciones y pulsa Enter). Ejecuta:
+  py -3 instalar.py --sin-migrar
+Confirma con s. Después, desde PowerShell:
+  cd "$HOME\Pulperia_El_Nino"
+  py -3 servidor.py
+Abre http://127.0.0.1:8765 si no abre solo. Si py no existe, usa python en su lugar.
+Para acceso desde otros equipos en Windows, instala la dependencia opcional:
+  py -3 -m pip install -r requirements-https.txt
+  py -3 servidor.py --lan
+El primer comando necesita Internet para descargar cryptography. El uso posterior
+es local. Permite Python en el Firewall de Windows SOLO para redes privadas y
+confiables; no abras el puerto al Internet ni a redes públicas.
+Para confiar en HTTPS en Windows, importa únicamente el certificado público
+Pulperia_El_Nino_CA.cer en las entidades de certificación raíz de confianza
+del usuario actual, si reconoces su procedencia. No compartas las claves.
+El modo local no necesita cryptography ni OpenSSL.
+
+
+ACTUALIZACIONES: descarga la nueva versión completa, descomprímela en otra
+carpeta, detén el servidor y ejecuta python3 instalar.py desde la descarga.
+El mismo instalador detecta la ruta ~/Pulperia_El_Nino, respalda código y SQLite,
+y conserva datos/ y personalizacion/personal.css. No sobrescribe ese CSS.
+Cambios hechos directamente en interfaz/ o servidor.py sí se reemplazan.
+Conservar una copia externa antes de actualizar. Migración de v1: el instalador
+busca inventario_local/datos/inventario.sqlite3 en Documentos, en el inicio o
+junto a la descarga; también admite --anterior /ruta/inventario_local.
+El servidor migra productos y categorías; no convierte movimientos históricos.
+
+RESPALDOS: descarga copias desde el panel o copia respaldos SQLite a una USB.
+Para restaurar, detén el servidor y ejecuta:
+python3 herramientas/restaurar.py /ruta/respaldo.sqlite3
+Para mover de servidor, detén la aplicación, crea un respaldo consistente y
+traslada la carpeta instalada completa; reinstala Python y cambia la IP de cajas.
+
+COMPROBANTES: internos, no son facturas fiscales autorizadas. Usa Imprimir /
+guardar PDF y configura el tamaño de papel de tu impresora en el navegador.
+Prueba las impresoras reales. Las cifras de resultado son ventas netas menos
+costo de mercancía y gastos registrados; no son contabilidad fiscal completa.
+
+LIMITACIONES: versión piloto; sin sincronización offline, fotos de productos,
+recuperación autónoma de contraseña, lector de balanza, firma digital de paquetes
+ni contabilidad fiscal. No hay garantía de seguridad para redes no confiables.
+Los reportes CSV, movimientos, cierres y demás funciones necesitan validarse con
+el flujo real de negocio antes de usar datos reales.
+
+NOVEDADES 2.1.0: menú lateral jerárquico con grupos desplegables Ventas,
+Inventario, Administración, Reportes y Sistema. Inicio queda independiente.
+La sección activa se abre automáticamente al navegar; los demás grupos pueden
+abrirse o cerrarse. Botones y formularios más compactos; barra superior fija.
+No se modifica la estructura de datos ni se añaden módulos comerciales.
+
+NOVEDADES 2.2.0: HTTPS automático en modo LAN, perfil público para iPhone,
+URLs visibles en Terminal, renovación de certificado al iniciar. Sin cambios
+de diseño ni de base de datos. La confianza en iOS/macOS debe configurarse
+manualmente; no se han probado dispositivos Apple físicos.
+
+NOVEDADES 2.2.1: Inicio atribuye las devoluciones a la fecha de la venta
+original y muestra por separado las devoluciones efectuadas en el mes.
+Estadísticas y caja conservan el criterio por fecha real del movimiento.
+Las pérdidas reales por gastos o mercancía no recuperable pueden ser negativas.
+No se modifican los registros ni la estructura de la base de datos.
+
+VERSIÓN 2.2.2
+Administrador > Sistema > Configuración > Editar configuración > Tamaño de botones.
+Compacto conserva la densidad anterior; Normal y Grande amplían botones y navegación.
+La preferencia se guarda en la base de datos y se aplica al recargar en otras cajas.
+Se conserva HTTPS y la corrección de devoluciones de 2.2.1.
+
+VERSIÓN 2.3.0
+Validación de texto, códigos, teléfonos, valores numéricos y fechas tanto en
+servidor como en formularios (la validación exacta depende de cada campo).
+Nombres de productos admiten letras con tildes, ñ, números y signos habituales;
+usuario y código interno admiten letras ASCII, números y separadores definidos;
+código de barras admite dígitos, incluso ceros iniciales. Contraseñas admiten
+símbolos. No se admiten exponentes en campos numéricos ni fechas imposibles.
+Calendario mensual grande con mes, año, Hoy y Limpiar cuando la fecha es opcional.
+Advertencia explícita antes de registrar una devolución sin restitución.
+Compatibilidad prevista Windows/macOS/Linux; HTTPS usa OpenSSL o cryptography.
+Para instalación limpia NO borres a ciegas. Detén el servidor, guarda una copia
+externa de la carpeta instalada completa y cambia su nombre, por ejemplo a
+Pulperia_El_Nino_respaldo. Desde el ZIP nuevo ejecuta el instalador con
+--sin-migrar. Se creará una base de datos vacía y una nueva cuenta de administrador.
+Si borras datos/seguridad_https, cambiará la CA local: los dispositivos necesitan
+confiar en el certificado nuevo. Para mantener la confianza, conserva ambas
+carpetas datos/seguridad_https y datos/certificado_publico en la nueva instalación.
+No incluyas datos, perfiles, certificados privados o respaldos en GitHub.
+
+VERSIÓN 2.3.1
+Administrador > Ventas > Devoluciones: Corregir estado, con motivo obligatorio
+y confirmación de stock físico. No duplica el reembolso ni modifica el estado
+de la factura. Conserva la trazabilidad y ajusta los lotes originales. Si ya
+restituiste manualmente la mercancía, no uses la corrección sin reconciliar
+primero ese ajuste. No retira stock si los lotes originales no tienen saldo.
+El costo recuperado recalcula los indicadores históricos según el estado corregido.
+La devolución nueva exige seleccionar explícitamente el estado de la mercancía.
+Administrador > Ventas > Caja: Ajustar efectivo en cajas abiertas, con motivo y
+registro del saldo anterior y posterior. Las cajas cerradas conservan su arqueo.
+Los ajustes de efectivo no son ventas ni gastos, y no alteran ganancias.
+Protección ante reintentos de la misma operación y formularios desactualizados.
+Instalación acumulativa: detener servidor y cerrar cajas; ejecutar instalar.py
+SIN --sin-migrar para una actualización normal. Conserva datos y personalización.
